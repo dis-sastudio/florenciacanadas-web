@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Colecciones · Florencia Cañadas Accessories</title>
-<meta name="description" content="Binchas, prendedores, lapel pins y pulseras hechos a mano en cuero, piedras semipreciosas, cristales Swarovski y plata. Línea Glam y Chic, tallas L · M · S.">
+<meta name="description" content="Binchas, diademas, prendedores, lapel pins, pulseras y multiusos hechos a mano en cuero, piedras semipreciosas, cristales Swarovski y plata. Tallas L · M · S · XL.">
 <link rel="canonical" href="https://florenciacanadas.com/coleccion/">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Colecciones · Florencia Cañadas Accessories">
@@ -28,6 +28,7 @@
         <a href="/#florencia">Florencia</a>
         <a href="/coleccion/" class="on" aria-current="page">Colecciones</a>
         <a href="/#oficio">El oficio</a>
+      <a href="/#pedido">Pedido</a>
         <a href="/#contacto">Contacto</a>
       </nav>
       <div class="social">
@@ -50,14 +51,14 @@
   <div class="wrap">
     <div class="tabs" id="tabs" role="tablist" aria-label="Colecciones"></div>
     <div class="chips">
-      <div class="chipset" id="lines"><span class="eyebrow">Línea</span></div>
-      <div class="chipset" id="sizes"><span class="eyebrow">Talla</span></div>
+      <div class="chipset" id="lines"></div>
+      <div class="chipset" id="sizes"></div>
     </div>
   </div>
 </div>
 
 <main class="wrap grid-sec">
-  <p class="empty" id="empty" hidden>No hay piezas con esos filtros. <a href="https://wa.me/593992527683?text=Hola%2C%20busco%20una%20pieza" target="_blank" rel="noopener" style="text-decoration:underline">Escríbenos</a> y te ayudamos a encontrar la tuya.</p>
+  <p class="empty" id="empty" hidden>No hay accesorios con esos filtros. <a href="https://wa.me/593992527683?text=Hola%2C%20busco%20un%20accesorio" target="_blank" rel="noopener" style="text-decoration:underline">Escríbenos</a> y te ayudamos a encontrar la tuya.</p>
   <div class="pgrid" id="grid"></div>
 </main>
 
@@ -67,7 +68,7 @@
       <div class="kick-gold">Asesoría personal</div>
       <h2 class="display">¿No sabes cuál<br>elegir?</h2>
     </div>
-    <a class="btn goldbtn" href="https://wa.me/593992527683?text=Hola%2C%20quisiera%20asesor%C3%ADa%20para%20elegir%20una%20pieza" target="_blank" rel="noopener"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 20l1.3-3.9A8 8 0 1 1 8 19z"/></svg>Escríbenos por WhatsApp</a>
+    <a class="btn goldbtn" href="https://wa.me/593992527683?text=Hola%2C%20quisiera%20asesor%C3%ADa%20para%20elegir%20un%20accesorio" target="_blank" rel="noopener"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 20l1.3-3.9A8 8 0 1 1 8 19z"/></svg>Escríbenos por WhatsApp</a>
   </div>
 </section>
 
@@ -87,33 +88,42 @@
 <script>
 (function () {
   var F = window.FC, q = new URLSearchParams(location.search);
-  var COLS = Object.assign({}, F.colecciones, { hombre: F.masculina });
-  var st = { col: COLS[q.get('c')] ? q.get('c') : 'binchas', line: 'Todas', size: 'Todas' };
-  if (['Glam', 'Chic'].indexOf(q.get('l')) >= 0) st.line = q.get('l');
+  var COLS = F.colecciones, LINES = F.lineas;
+  var ALIAS = { hombre: 'masculina', mujer: 'femenina' };
+  var key = ALIAS[q.get('c')] || q.get('c');
+  var st = { col: (COLS[key] || LINES[key]) ? key : 'binchas', type: 'Todas', size: 'Todas' };
   var waSvg = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 20l1.3-3.9A8 8 0 1 1 8 19z"/></svg>';
   var $ = function (id) { return document.getElementById(id); };
 
-  function chips(el, opts, key) {
-    el.querySelectorAll('button').forEach(function (b) { b.remove(); });
-    opts.forEach(function (o) {
+  function chips(el, label, opts, k) {
+    el.innerHTML = '';
+    el.hidden = !opts.length;
+    if (!opts.length) return;
+    var l = document.createElement('span'); l.className = 'eyebrow'; l.textContent = label; el.appendChild(l);
+    ['Todas'].concat(opts).forEach(function (o) {
       var b = document.createElement('button');
-      b.className = 'chip' + (st[key] === o ? ' on' : '');
+      b.className = 'chip' + (st[k] === o ? ' on' : '');
       b.textContent = o;
-      b.setAttribute('aria-pressed', st[key] === o ? 'true' : 'false');
-      b.onclick = function () { st[key] = o; render(); };
+      b.setAttribute('aria-pressed', st[k] === o ? 'true' : 'false');
+      b.onclick = function () { st[k] = o; render(); };
       el.appendChild(b);
     });
   }
 
   function render() {
-    var c = COLS[st.col];
-    var all = F.piezas.filter(function (p) { return st.col === 'hombre' ? p.him : p.col === st.col; });
+    var virt = LINES[st.col], c = virt || COLS[st.col];
+    // En las líneas virtuales el filtro es la colección de cada accesorio
+    var typeOf = virt ? function (p) { return COLS[p.col].title; } : function (p) { return p.type; };
+    var all = F.piezas.filter(function (p) { return virt ? virt.has(p) : p.col === st.col; });
+    var types = virt
+      ? Object.keys(COLS).filter(function (k) { return all.some(function (p) { return p.col === k; }); }).map(function (k) { return COLS[k].title; })
+      : c.types;
     var items = all.filter(function (p) {
-      return (st.line === 'Todas' || p.line === st.line) && (st.size === 'Todas' || p.sizes.indexOf(st.size) >= 0);
+      return (st.type === 'Todas' || typeOf(p) === st.type) && (st.size === 'Todas' || p.sizes.indexOf(st.size) >= 0);
     });
     document.title = c.title + ' · Florencia Cañadas Accessories';
     $('cover').src = F.img(c.cover); $('cover').style.objectPosition = c.coverPos;
-    $('kicker').textContent = 'Colección · ' + all.length + ' piezas';
+    $('kicker').textContent = (virt ? 'Línea' : 'Colección') + ' · ' + all.length + (all.length === 1 ? ' accesorio' : ' accesorios');
     $('title').textContent = c.title;
     $('title').classList.toggle('long', c.title.length > 10);
     $('intro').textContent = c.intro;
@@ -128,22 +138,22 @@
       var ts = document.createElement('span'); ts.className = 'ts'; ts.textContent = COLS[k].short || COLS[k].tab;
       b.appendChild(tl); b.appendChild(ts);
       b.onclick = function () {
-        st = { col: k, line: 'Todas', size: 'Todas' };
+        st = { col: k, type: 'Todas', size: 'Todas' };
         history.replaceState(null, '', '?c=' + k);
         render();
       };
       tabs.appendChild(b);
     });
-    chips($('lines'), ['Todas', 'Glam', 'Chic'], 'line');
-    chips($('sizes'), ['Todas', 'L', 'M', 'S'], 'size');
+    chips($('lines'), c.filter, types, 'type');
+    chips($('sizes'), 'Talla', F.SIZES, 'size');
 
     $('empty').hidden = items.length > 0;
     $('grid').innerHTML = items.map(function (p, i) {
-      var href = '/producto/?p=' + p.slug;
+      var href = '/producto/?p=' + p.slug, tag = typeOf(p) || c.title;
       return '<div class="card" style="animation-delay:' + (i * 0.08).toFixed(2) + 's">' +
-        '<a class="ph" href="' + href + '"><img src="' + F.img(p.img) + '" alt="' + F.esc(p.name) + '" style="object-position:' + p.pos + '" loading="lazy"><span class="tag">Línea ' + p.line + '</span></a>' +
+        '<a class="ph" href="' + href + '"><img src="' + F.img(p.img) + '" alt="' + F.esc(p.name) + '" style="object-position:' + p.pos + '" loading="lazy"><span class="tag">' + F.esc(tag) + '</span></a>' +
         '<div class="meta"><div><a class="pname" href="' + href + '">' + F.esc(p.name) + '</a><span class="pdet">Tallas ' + p.sizes.join(' · ') + '</span></div>' +
-        '<a class="wa-mini" href="' + F.wa('Hola, me interesa la pieza: ' + p.name) + '" target="_blank" rel="noopener" aria-label="Consultar ' + F.esc(p.name) + ' por WhatsApp">' + waSvg + '</a></div></div>';
+        '<a class="wa-mini" href="' + F.wa('Hola, me interesa este accesorio: ' + p.name) + '" target="_blank" rel="noopener" aria-label="Consultar ' + F.esc(p.name) + ' por WhatsApp">' + waSvg + '</a></div></div>';
     }).join('');
   }
   render();

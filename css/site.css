@@ -100,6 +100,32 @@ a:hover{opacity:.7}
 .band .px{top:-15%;height:130%}
 .band::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,9,8,0) 55%,rgba(10,9,8,.45) 100%)}
 
+.story{display:flex;flex-direction:column;gap:18px;max-width:620px}
+.story .lead{margin:0 0 6px;font-family:'Montserrat',sans-serif;font-weight:300;font-size:26px;line-height:1.3;color:#111}
+.story .body{margin:0}
+#cuidado{padding-bottom:140px}
+.care{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.care>div{display:flex;flex-direction:column;gap:10px;padding:32px 28px;background:linear-gradient(160deg,#F1EEE9 0%,#E6E1D9 100%)}
+.care .n{font-family:'Montserrat',sans-serif;font-weight:200;font-size:32px;color:#8A6A2B}
+.care .t{font-family:'Montserrat',sans-serif;font-weight:400;font-size:13px;letter-spacing:.16em;text-transform:uppercase}
+.care .d{font-size:14px;line-height:1.7;color:#55514B}
+#pedido{padding-top:140px}
+.order-intro{grid-column:span 5;display:flex;flex-direction:column;gap:28px;padding-right:32px}
+.order-intro .lede{max-width:340px}
+.order-form{grid-column:span 7;position:relative;display:flex;flex-direction:column;gap:20px;margin:0}
+.frow{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.order-form label{display:flex;flex-direction:column;gap:8px;font-size:10px;font-weight:600;letter-spacing:.24em;text-transform:uppercase;color:#8A6A2B}
+.order-form label em{font-style:normal;font-weight:400;letter-spacing:.1em;color:#8C867D;text-transform:none}
+.order-form input,.order-form select,.order-form textarea{width:100%;min-height:48px;padding:12px 14px;border:1px solid #CFC8BC;border-radius:0;background:#fff;font-family:'Manrope',sans-serif;font-size:14px;letter-spacing:0;text-transform:none;color:#111;transition:border-color .3s ease,box-shadow .3s ease}
+.order-form select{appearance:none;-webkit-appearance:none;padding-right:40px;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%23111' stroke-width='1.6'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E") no-repeat right 14px center}
+.order-form select:disabled{color:#8C867D;background-color:#F6F3EE}
+.order-form textarea{resize:vertical;min-height:96px}
+.order-form input:focus,.order-form select:focus,.order-form textarea:focus{outline:none;border-color:#111;box-shadow:0 0 0 3px rgba(200,162,82,.25)}
+.fsend{display:flex;align-items:center;gap:20px;flex-wrap:wrap;margin-top:6px}
+.fsend .btn{border:none;cursor:pointer;font-family:'Manrope',sans-serif}
+.fsend .btn:disabled{opacity:.6;cursor:wait}
+.fmsg{margin:0;font-size:13px;line-height:1.6;color:#3A3632}
+.fmsg.bad{color:#A03A2C}
 #contacto{padding-top:140px;padding-bottom:140px}
 #contacto h2{margin-bottom:48px}
 .contact{grid-column:span 7;display:flex;flex-direction:column;gap:40px}
@@ -150,7 +176,14 @@ footer:not(.minifoot) .wrap{padding-top:120px;padding-bottom:40px;display:flex;f
   .h2{font-size:clamp(40px,11vw,52px)}
   #florencia{padding-top:88px;padding-bottom:80px}
   .grid12{grid-template-columns:1fr}
-  .about,.photo,.contact,.oficio-text{grid-column:auto}
+  .about,.photo,.contact,.oficio-text,.order-intro,.order-form{grid-column:auto}
+  .order-intro{padding-right:0;gap:20px;margin-bottom:24px}
+  #pedido{padding-top:88px}
+  #cuidado{padding-bottom:88px}
+  .care{grid-template-columns:1fr 1fr;gap:8px}
+  .care>div{padding:22px 18px}
+  .story .lead{font-size:21px}
+  .frow{grid-template-columns:1fr;gap:20px}
   .oficio-grid{gap:32px}
   .oficio-grid .photo{min-height:440px}
   .card-sand{padding:32px 24px}
@@ -235,6 +268,7 @@ body.locked{overflow:hidden}
 .tab .ts{display:none}
 .chips{display:flex;gap:28px;align-items:center;flex-wrap:wrap;padding:14px 0}
 .chipset{display:flex;gap:8px;align-items:center}
+.chipset[hidden]{display:none}
 .chipset .eyebrow{margin-right:6px;font-size:10px;letter-spacing:.26em}
 .chip{height:40px;min-width:44px;padding:0 16px;border-radius:999px;border:1px solid #D6CFC3;background:#fff;color:#111;font-family:'Manrope',sans-serif;font-size:12px;cursor:pointer;transition:background .4s ease,color .4s ease,border-color .4s ease}
 .chip.on{background:#111;border-color:#111;color:#fff}
@@ -332,6 +366,7 @@ body.locked{overflow:hidden}
   .tab{height:44px;border:1px solid #D6CFC3;border-radius:999px;white-space:nowrap;font-size:10px;letter-spacing:.18em;transition:background .4s ease,color .4s ease,border-color .4s ease}
   .tab.on{background:#111;border-color:#111;color:#fff}
   .tab .tl{display:none}.tab .ts{display:inline}
+  .tab:last-child:nth-child(odd){grid-column:span 2}
   .chips{gap:12px;padding:10px 0 14px}
   .chip{height:36px;min-width:38px;padding:0 12px}
   .grid-sec{padding-top:36px;padding-bottom:80px}

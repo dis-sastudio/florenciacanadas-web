@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Pieza · Florencia Cañadas Accessories</title>
-<meta name="description" content="Pieza de autor hecha a mano por Florencia Cañadas Accessories. Pídela por WhatsApp con tu talla.">
+<title>Accesorio · Florencia Cañadas Accessories</title>
+<meta name="description" content="Accesorio de autor hecho a mano por Florencia Cañadas Accessories. Pídelo por WhatsApp con tu talla.">
 <meta property="og:type" content="product">
 <meta property="og:image" content="https://florenciacanadas.com/img/hero-bincha.jpg">
 <meta name="theme-color" content="#FFFFFF">
@@ -23,6 +23,7 @@
       <a href="/#florencia">Florencia</a>
       <a href="/coleccion/" class="on">Colecciones</a>
       <a href="/#oficio">El oficio</a>
+      <a href="/#pedido">Pedido</a>
       <a href="/#contacto">Contacto</a>
     </nav>
     <div class="social">
@@ -59,14 +60,14 @@
     <div class="specs">
       <div><span>Material</span><span id="mat"></span></div>
       <div><span>Detalle</span><span id="det"></span></div>
-      <div><span>Línea</span><span id="line"></span></div>
+      <div><span id="lineLabel">Tipo</span><span id="line"></span></div>
       <div><span>Presentación</span><span>En su caja</span></div>
     </div>
 
     <div class="acc">
       <details open>
-        <summary>Cuidado de la pieza</summary>
-        <div class="abody">Guárdala sin doblar para que no se deforme.<br>No la retuerzas ni fuerces el alma del accesorio.<br>Consérvala en su caja, sin exponerla al sol.<br>Límpiala con un paño semihúmedo.</div>
+        <summary>Cuidado del accesorio</summary>
+        <div class="abody">Guárdalo sin doblar para que no se deforme.<br>No lo retuerzas ni fuerces su alma.<br>Consérvalo en su caja, sin exponerlo al sol.<br>Límpialo con un paño semihúmedo.</div>
       </details>
       <details>
         <summary>Pedidos y envíos</summary>
@@ -114,10 +115,11 @@
   $('crumbCol').textContent = c.title; $('crumbCol').href = '/coleccion/?c=' + p.col;
   $('seeCol').href = '/coleccion/?c=' + p.col;
   $('crumbName').textContent = p.name;
-  $('kicker').textContent = c.title + ' · Línea ' + p.line;
+  $('kicker').textContent = c.title + (p.type && p.type !== c.title ? ' · ' + p.type : '');
   $('name').innerHTML = F.esc(parts[0]) + (parts[1] ? '<br>' + F.esc(parts[1]) : '');
   $('desc').textContent = c.desc;
-  $('mat').textContent = c.material; $('det').textContent = c.detalle; $('line').textContent = p.line;
+  $('mat').textContent = c.material; $('det').textContent = c.detalle;
+  if (p.type && c.filter) { $('lineLabel').textContent = c.filter; $('line').textContent = p.type; } else { $('line').parentNode.remove(); }
 
   // Galería
   var imgs = [{ n: p.img, pos: p.pos, alt: p.name }];
@@ -146,20 +148,20 @@
     size = z;
     $('chosen').textContent = 'Elegida: ' + z;
     [].forEach.call($('sizes').children, function (b) { b.classList.toggle('on', b.textContent === z); b.setAttribute('aria-pressed', b.textContent === z ? 'true' : 'false'); });
-    var href = F.wa('Hola, me interesa la ' + p.name + ', talla ' + z + '.');
+    var href = F.wa('Hola, me interesa este accesorio: ' + p.name + ', talla ' + z + '.');
     $('order').href = href;
     document.querySelectorAll('.wa-link').forEach(function (a) { a.href = href; });
   }
-  ['L', 'M', 'S'].forEach(function (z) {
+  F.SIZES.forEach(function (z) {
     var b = document.createElement('button');
     b.className = 'sz'; b.textContent = z;
-    if (p.sizes.indexOf(z) < 0) { b.disabled = true; b.title = 'No disponible en esta pieza'; }
+    if (p.sizes.indexOf(z) < 0) { b.disabled = true; b.title = 'No disponible en este accesorio'; }
     b.onclick = function () { setSize(z); };
     $('sizes').appendChild(b);
   });
   setSize(size);
 
-  // Combina con: piezas de las otras colecciones primero
+  // Combina con: accesorios de las otras colecciones primero
   var rel = F.piezas.filter(function (x) { return x.slug !== p.slug && x.col !== p.col; });
   var same = F.piezas.filter(function (x) { return x.slug !== p.slug && x.col === p.col; });
   var pick = [same[0], rel[0], same[1], rel[Math.floor(rel.length / 2) + 1]].filter(Boolean);

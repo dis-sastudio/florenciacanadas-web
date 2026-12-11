@@ -18,8 +18,8 @@
   menu.innerHTML =
     '<div class="mtop"><a href="/"><img src="/img/logo-blanco.png" alt="Florencia Cañadas Accessories"></a>' +
     '<button class="circle menu-close" aria-label="Cerrar menú" style="background:transparent;color:#fff;cursor:pointer;font-size:22px;font-weight:200">×</button></div>' +
-    '<nav aria-label="Menú móvil"><a href="/#florencia">Florencia</a><a href="/coleccion/">Colecciones</a><a href="/#oficio">El oficio</a><a href="/#contacto">Contacto</a></nav>' +
-    '<div class="mcta"><a class="mbtn gold" href="' + WA + '?text=' + encodeURIComponent('Hola, quiero pedir una pieza') + '" target="_blank" rel="noopener">' + waIcon + 'Pedir por WhatsApp</a>' +
+    '<nav aria-label="Menú móvil"><a href="/#florencia">Florencia</a><a href="/coleccion/">Colecciones</a><a href="/#oficio">El oficio</a><a href="/#pedido">Pedido</a><a href="/#contacto">Contacto</a></nav>' +
+    '<div class="mcta"><a class="mbtn gold" href="' + WA + '?text=' + encodeURIComponent('Hola, quiero pedir un accesorio') + '" target="_blank" rel="noopener">' + waIcon + 'Pedir por WhatsApp</a>' +
     '<a class="mbtn line" href="' + IG + '" target="_blank" rel="noopener">Instagram</a>' +
     '<a class="credit" href="https://sastudio.ec/?utm_source=florenciacanadas.com&amp;utm_medium=referral&amp;utm_campaign=credito" target="_blank" rel="noopener" aria-label="Desarrollado por Sa Studio"><span>Desarrollado por</span><img src="/img/sa-studio-blanco.svg" alt="Sa Studio" width="44" height="26"></a></div>';
   document.body.appendChild(menu);
