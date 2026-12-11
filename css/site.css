@@ -354,3 +354,6 @@ body.locked{overflow:hidden}
 .menu .credit{justify-content:center;margin-top:10px}
 .minifoot .credit{margin-left:auto}
 @media (max-width:860px){.minifoot .credit{margin-left:0}}
+
+.maps{text-decoration:underline;text-decoration-color:rgba(200,162,82,.5);text-underline-offset:4px}
+.maps:hover{opacity:1;text-decoration-color:currentColor}
