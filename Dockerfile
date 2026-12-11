@@ -1,5 +1,9 @@
 FROM nginx:1.27-alpine
 COPY nginx.conf /etc/nginx/conf.d/default.conf
 COPY index.html /usr/share/nginx/html/index.html
+COPY coleccion /usr/share/nginx/html/coleccion
+COPY producto /usr/share/nginx/html/producto
+COPY css /usr/share/nginx/html/css
+COPY js /usr/share/nginx/html/js
 COPY img /usr/share/nginx/html/img
 EXPOSE 80
