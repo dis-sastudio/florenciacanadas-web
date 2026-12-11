@@ -87,7 +87,8 @@
 <script>
 (function () {
   var F = window.FC, q = new URLSearchParams(location.search);
-  var st = { col: F.colecciones[q.get('c')] ? q.get('c') : 'binchas', line: 'Todas', size: 'Todas' };
+  var COLS = Object.assign({}, F.colecciones, { hombre: F.masculina });
+  var st = { col: COLS[q.get('c')] ? q.get('c') : 'binchas', line: 'Todas', size: 'Todas' };
   if (['Glam', 'Chic'].indexOf(q.get('l')) >= 0) st.line = q.get('l');
   var waSvg = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 20l1.3-3.9A8 8 0 1 1 8 19z"/></svg>';
   var $ = function (id) { return document.getElementById(id); };
@@ -105,8 +106,8 @@
   }
 
   function render() {
-    var c = F.colecciones[st.col];
-    var all = F.piezas.filter(function (p) { return p.col === st.col; });
+    var c = COLS[st.col];
+    var all = F.piezas.filter(function (p) { return st.col === 'hombre' ? p.him : p.col === st.col; });
     var items = all.filter(function (p) {
       return (st.line === 'Todas' || p.line === st.line) && (st.size === 'Todas' || p.sizes.indexOf(st.size) >= 0);
     });
@@ -114,15 +115,16 @@
     $('cover').src = F.img(c.cover); $('cover').style.objectPosition = c.coverPos;
     $('kicker').textContent = 'Colección · ' + all.length + ' piezas';
     $('title').textContent = c.title;
+    $('title').classList.toggle('long', c.title.length > 10);
     $('intro').textContent = c.intro;
 
     var tabs = $('tabs'); tabs.innerHTML = '';
-    Object.keys(F.colecciones).forEach(function (k) {
+    Object.keys(COLS).forEach(function (k) {
       var b = document.createElement('button');
       b.className = 'tab' + (st.col === k ? ' on' : '');
       b.setAttribute('role', 'tab');
       b.setAttribute('aria-selected', st.col === k ? 'true' : 'false');
-      b.textContent = F.colecciones[k].tab;
+      b.textContent = COLS[k].tab;
       b.onclick = function () {
         st = { col: k, line: 'Todas', size: 'Todas' };
         history.replaceState(null, '', '?c=' + k);

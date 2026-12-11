@@ -27,6 +27,11 @@ window.FC = {
       gallery: ['pulseras', 'caja-petroleo', 'pulsera-coral']
     }
   },
+  // Colección virtual: reúne las piezas marcadas con him: true
+  masculina: {
+    title: 'Línea masculina', tab: 'Línea masculina', cover: 'lapel-petroleo', coverPos: '50% 30%',
+    intro: 'Lapel pins de cuero y pulseras de piedras semipreciosas con apliques en plata, pensados para él: carácter y distinción sobre el traje o a diario.'
+  },
   piezas: [
     { slug: 'bincha-flor-roja', col: 'binchas', name: 'Bincha flor · roja', img: 'bincha-roja', pos: '40% 30%', line: 'Glam', sizes: ['L', 'M'] },
     { slug: 'bincha-flor-arena', col: 'binchas', name: 'Bincha flor · arena', img: 'hero-bincha', pos: '55% 35%', line: 'Chic', sizes: ['L', 'M', 'S'] },
@@ -35,19 +40,19 @@ window.FC = {
     { slug: 'bincha-lazo-vino', col: 'binchas', name: 'Bincha con lazo · vino', img: 'diadema-lazo', pos: '40% 40%', line: 'Glam', sizes: ['L'] },
     { slug: 'bincha-nina-rosa', col: 'binchas', name: 'Bincha niña · rosa', img: 'flores-yute', pos: '80% 40%', line: 'Chic', sizes: ['S'] },
 
-    { slug: 'lapel-pin-fucsia', col: 'prendedores', name: 'Lapel pin · fucsia', img: 'lapel-traje', pos: '68% 35%', line: 'Glam', sizes: ['M'] },
-    { slug: 'lapel-pin-petroleo', col: 'prendedores', name: 'Lapel pin · petróleo', img: 'lapel-petroleo', pos: '50% 30%', line: 'Chic', sizes: ['M', 'S'] },
-    { slug: 'lapel-pin-mostaza', col: 'prendedores', name: 'Lapel pin · mostaza', img: 'linea-masculina', pos: '64% 30%', line: 'Chic', sizes: ['M'] },
-    { slug: 'prendedor-caja-petroleo', col: 'prendedores', name: 'Prendedor en caja · petróleo', img: 'caja-regalo', pos: '35% 50%', line: 'Glam', sizes: ['L', 'M'] },
+    { slug: 'lapel-pin-fucsia', col: 'prendedores', name: 'Lapel pin · fucsia', img: 'lapel-traje', pos: '68% 35%', line: 'Glam', sizes: ['M'] , him: true },
+    { slug: 'lapel-pin-petroleo', col: 'prendedores', name: 'Lapel pin · petróleo', img: 'lapel-petroleo', pos: '50% 30%', line: 'Chic', sizes: ['M', 'S'] , him: true },
+    { slug: 'lapel-pin-mostaza', col: 'prendedores', name: 'Lapel pin · mostaza', img: 'linea-masculina', pos: '64% 30%', line: 'Chic', sizes: ['M'] , him: true },
+    { slug: 'prendedor-caja-petroleo', col: 'prendedores', name: 'Prendedor en caja · petróleo', img: 'caja-regalo', pos: '35% 50%', line: 'Glam', sizes: ['L', 'M'] , him: true },
     { slug: 'prendedor-flor-esmeralda', col: 'prendedores', name: 'Prendedor flor · esmeralda', img: 'flores-cuero', pos: '28% 60%', line: 'Glam', sizes: ['L'] },
     { slug: 'prendedor-flor-camel', col: 'prendedores', name: 'Prendedor flor · camel', img: 'flores-piedra', pos: '28% 30%', line: 'Chic', sizes: ['M', 'S'] },
 
-    { slug: 'pulsera-onix', col: 'pulseras', name: 'Pulsera · ónix', img: 'pulsera-onix', pos: '46% 50%', line: 'Glam', sizes: ['L', 'M'] },
-    { slug: 'pulsera-coral-rojo', col: 'pulseras', name: 'Pulsera · coral rojo', img: 'pulsera-coral', pos: '45% 60%', line: 'Chic', sizes: ['M', 'S'] },
-    { slug: 'pulsera-ojo-de-tigre', col: 'pulseras', name: 'Pulsera · ojo de tigre', img: 'caja-petroleo', pos: '52% 60%', line: 'Chic', sizes: ['L', 'M'] },
+    { slug: 'pulsera-onix', col: 'pulseras', name: 'Pulsera · ónix', img: 'pulsera-onix', pos: '46% 50%', line: 'Glam', sizes: ['L', 'M'] , him: true },
+    { slug: 'pulsera-coral-rojo', col: 'pulseras', name: 'Pulsera · coral rojo', img: 'pulsera-coral', pos: '45% 60%', line: 'Chic', sizes: ['M', 'S'] , him: true },
+    { slug: 'pulsera-ojo-de-tigre', col: 'pulseras', name: 'Pulsera · ojo de tigre', img: 'caja-petroleo', pos: '52% 60%', line: 'Chic', sizes: ['L', 'M'] , him: true },
     { slug: 'pulsera-jade', col: 'pulseras', name: 'Pulsera · jade', img: 'pulseras', pos: '22% 55%', line: 'Glam', sizes: ['M'] },
     { slug: 'pulsera-agata', col: 'pulseras', name: 'Pulsera · ágata', img: 'pulseras', pos: '74% 55%', line: 'Chic', sizes: ['L', 'M', 'S'] },
-    { slug: 'pulsera-obsidiana', col: 'pulseras', name: 'Pulsera · obsidiana', img: 'lapel-petroleo', pos: '52% 75%', line: 'Glam', sizes: ['L'] }
+    { slug: 'pulsera-obsidiana', col: 'pulseras', name: 'Pulsera · obsidiana', img: 'lapel-petroleo', pos: '52% 75%', line: 'Glam', sizes: ['L'] , him: true }
   ],
   img: function (n) { return '/img/' + n + '.webp'; },
   wa: function (msg) { return this.WA + '?text=' + encodeURIComponent(msg); },

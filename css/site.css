@@ -219,10 +219,11 @@ body.locked{overflow:hidden}
 .col-hero .chbody{position:relative;height:100%;padding-bottom:56px;display:flex;align-items:flex-end;justify-content:space-between;gap:40px;flex-wrap:wrap}
 .col-hero .kicker{font-size:10px;font-weight:500;letter-spacing:.34em;text-transform:uppercase;color:#E2C98F;margin-bottom:16px}
 .col-hero h1{font-size:96px;line-height:.92}
+.col-hero h1.long{font-size:72px}
 .col-hero p{margin:0;max-width:360px;font-size:14px;line-height:1.8;color:rgba(255,255,255,.82)}
 .filters{border-bottom:1px solid #E4DFD7;background:#fff;position:sticky;top:0;z-index:25}
 .filters .wrap{display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap}
-.tabs{display:flex;gap:40px;flex-wrap:wrap}
+.tabs{display:flex;gap:32px;flex-wrap:wrap}
 .tab{height:72px;padding:0;background:none;border:none;border-bottom:1px solid transparent;font-family:'Montserrat',sans-serif;font-weight:300;font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:#111;cursor:pointer}
 .tab.on{border-bottom-color:#111;font-weight:500}
 .chips{display:flex;gap:28px;align-items:center;flex-wrap:wrap;padding:14px 0}
@@ -316,7 +317,7 @@ body.locked{overflow:hidden}
   .menu-btn{display:inline-flex}
   .lightbar .logo{width:64px}
   .col-hero{height:440px}
-  .col-hero h1{font-size:clamp(44px,13vw,72px)}
+  .col-hero h1,.col-hero h1.long{font-size:clamp(40px,11vw,72px)}
   .col-hero .chbody{padding-bottom:36px;gap:20px}
   .col-hero p{font-size:13px}
   .filters{position:static}
