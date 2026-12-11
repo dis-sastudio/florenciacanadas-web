@@ -124,7 +124,9 @@
       b.className = 'tab' + (st.col === k ? ' on' : '');
       b.setAttribute('role', 'tab');
       b.setAttribute('aria-selected', st.col === k ? 'true' : 'false');
-      b.textContent = COLS[k].tab;
+      var tl = document.createElement('span'); tl.className = 'tl'; tl.textContent = COLS[k].tab;
+      var ts = document.createElement('span'); ts.className = 'ts'; ts.textContent = COLS[k].short || COLS[k].tab;
+      b.appendChild(tl); b.appendChild(ts);
       b.onclick = function () {
         st = { col: k, line: 'Todas', size: 'Todas' };
         history.replaceState(null, '', '?c=' + k);

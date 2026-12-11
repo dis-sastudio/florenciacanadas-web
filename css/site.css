@@ -232,6 +232,7 @@ body.locked{overflow:hidden}
 .tabs{display:flex;gap:32px;flex-wrap:wrap}
 .tab{height:72px;padding:0;background:none;border:none;border-bottom:1px solid transparent;font-family:'Montserrat',sans-serif;font-weight:300;font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:#111;cursor:pointer}
 .tab.on{border-bottom-color:#111;font-weight:500}
+.tab .ts{display:none}
 .chips{display:flex;gap:28px;align-items:center;flex-wrap:wrap;padding:14px 0}
 .chipset{display:flex;gap:8px;align-items:center}
 .chipset .eyebrow{margin-right:6px;font-size:10px;letter-spacing:.26em}
@@ -327,9 +328,10 @@ body.locked{overflow:hidden}
   .col-hero .chbody{padding-bottom:36px;gap:20px}
   .col-hero p{font-size:13px}
   .filters{position:static}
-  .tabs{gap:22px;overflow-x:auto;flex-wrap:nowrap;width:100%;scrollbar-width:none}
-  .tabs::-webkit-scrollbar{display:none}
-  .tab{height:56px;white-space:nowrap;font-size:11px}
+  .tabs{display:grid;grid-template-columns:1fr 1fr;gap:8px;width:100%;padding-top:16px}
+  .tab{height:44px;border:1px solid #D6CFC3;border-radius:999px;white-space:nowrap;font-size:10px;letter-spacing:.18em;transition:background .4s ease,color .4s ease,border-color .4s ease}
+  .tab.on{background:#111;border-color:#111;color:#fff}
+  .tab .tl{display:none}.tab .ts{display:inline}
   .chips{gap:12px;padding:10px 0 14px}
   .chip{height:36px;min-width:38px;padding:0 12px}
   .grid-sec{padding-top:36px;padding-bottom:80px}

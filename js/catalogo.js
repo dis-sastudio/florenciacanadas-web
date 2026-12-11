@@ -6,21 +6,21 @@ window.FC = {
   IG: 'https://www.instagram.com/florencia.canadas',
   colecciones: {
     binchas: {
-      title: 'Binchas', tab: 'Binchas', cover: 'bincha-roja', coverPos: '50% 30%',
+      title: 'Binchas', tab: 'Binchas', short: 'Binchas', cover: 'bincha-roja', coverPos: '50% 30%',
       intro: 'Para acompañar el peinado con naturalidad y distinción, a diario o en ocasiones especiales. También en versión niña, en pareja o al final de una trenza.',
       desc: 'Flor de cuero trabajada a mano, con centro de cristales. Pensada para acompañar el peinado con naturalidad y distinción: a un lado del cabello, al final de una trenza o junto a un moño.',
       material: 'Cuero', detalle: 'Cristales',
       gallery: ['flores-mesa', 'flores-yute', 'caja-petroleo']
     },
     prendedores: {
-      title: 'Prendedores', tab: 'Prendedores / lapel pins', cover: 'linea-masculina', coverPos: '50% 30%',
+      title: 'Prendedores', tab: 'Prendedores / lapel pins', short: 'Prendedores', cover: 'linea-masculina', coverPos: '50% 30%',
       intro: 'Accesorios de autor para aportar carácter y distinción inmediata sobre la prenda. Incluye los lapel pins de la línea masculina.',
       desc: 'Flor de cuero trabajada a mano, con centro de piedra natural. Aporta carácter y distinción inmediata a la solapa, el abrigo o el vestido.',
       material: 'Cuero', detalle: 'Piedra natural',
       gallery: ['flores-cuero', 'caja-regalo', 'lapel-traje']
     },
     pulseras: {
-      title: 'Pulseras', tab: 'Pulseras / brazaletes', cover: 'pulseras', coverPos: '50% 50%',
+      title: 'Pulseras', tab: 'Pulseras / brazaletes', short: 'Pulseras', cover: 'pulseras', coverPos: '50% 50%',
       intro: 'Elaboradas a mano con piedras semipreciosas seleccionadas y apliques en plata, en línea femenina y masculina.',
       desc: 'Pulsera elaborada a mano con piedras semipreciosas seleccionadas por su carácter y color, y apliques en plata.',
       material: 'Piedras semipreciosas', detalle: 'Apliques en plata',
@@ -29,7 +29,7 @@ window.FC = {
   },
   // Colección virtual: reúne las piezas marcadas con him: true
   masculina: {
-    title: 'Línea masculina', tab: 'Línea masculina', cover: 'lapel-petroleo', coverPos: '50% 30%',
+    title: 'Línea masculina', tab: 'Línea masculina', short: 'Para él', cover: 'lapel-petroleo', coverPos: '50% 30%',
     intro: 'Lapel pins de cuero y pulseras de piedras semipreciosas con apliques en plata, pensados para él: carácter y distinción sobre el traje o a diario.'
   },
   piezas: [
