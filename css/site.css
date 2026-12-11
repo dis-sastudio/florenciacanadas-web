@@ -114,7 +114,7 @@ footer:not(.minifoot) .wrap{padding-top:120px;padding-bottom:40px;display:flex;f
 .foot{display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap;border-top:1px solid #2E2720;padding-top:28px;font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:#9A9083}
 .foot .nav{gap:32px;font-weight:400;letter-spacing:.2em}
 .foot .circle{border-color:#4A4036;color:#E2C98F}
-.copy{font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:#6E6559;text-align:center;margin-top:-64px}
+.legal{display:flex;justify-content:space-between;align-items:center;gap:16px 32px;flex-wrap:wrap;margin-top:-64px;font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:#6E6559}
 
 /* Floating WhatsApp (mobile) */
 .wa-float{position:fixed;right:18px;bottom:18px;z-index:40;width:58px;height:58px;border-radius:50%;background:linear-gradient(120deg,#EED9A8,#C8A252 60%,#B08D3F);color:#111;display:none;align-items:center;justify-content:center;box-shadow:0 16px 34px -12px rgba(0,0,0,.6)}
@@ -178,7 +178,7 @@ footer:not(.minifoot) .wrap{padding-top:120px;padding-bottom:40px;display:flex;f
   .write{font-size:clamp(40px,12vw,84px)}
   .foot{flex-direction:column;align-items:flex-start;gap:24px}
   .foot .nav{gap:18px}
-  .copy{margin-top:-40px;text-align:left}
+  .legal{margin-top:-40px;flex-direction:column;align-items:flex-start}
 }
 @media (prefers-reduced-motion:reduce){
   .kb,.rise{animation:none}
@@ -345,3 +345,11 @@ body.locked{overflow:hidden}
   .minifoot .wrap{flex-direction:column;align-items:flex-start;padding-bottom:96px}
   footer:not(.minifoot) .wrap{padding-bottom:96px}
 }
+
+/* Crédito Sa Studio */
+.credit{display:inline-flex;align-items:center;gap:10px;font-size:10px;font-weight:500;letter-spacing:.2em;text-transform:uppercase;color:#8C8276;opacity:.85;transition:opacity .4s ease,color .4s ease}
+.credit img{height:22px;width:auto;display:block}
+.credit:hover{opacity:1;color:#fff}
+.menu .credit{justify-content:center;margin-top:10px}
+.minifoot .credit{margin-left:auto}
+@media (max-width:860px){.minifoot .credit{margin-left:0}}
